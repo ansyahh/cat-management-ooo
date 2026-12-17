@@ -22,6 +22,8 @@ def build_reply() -> str:
         raise ValueError("reply must be exactly one clean line")
     if "vacation" not in reply or "desk" not in reply:
         raise ValueError("reply lost the vacation or the desk")
+    if reply.count(".") != 1:
+        raise ValueError("reply must land as a single sentence")
     return reply
 
 
